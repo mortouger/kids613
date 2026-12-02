@@ -758,7 +758,7 @@ function gamesBlock(day,K,fx,rv){
 function saveKids(){lsSet("kv.kdone."+WEEK,S.kdone);lsSet("kv.kquiz."+WEEK,S.kquiz);lsSet("kv.kopen."+WEEK,S.kopen);lsSet("kv.kg."+WEEK,S.kg);if(S.member)queueSave()}
 
 function viewKids(){
-  var K=KUI[S.lang],day=KIDS[S.kday],c=day[S.lang],got=!!S.kdone[day.d],opened=!!S.kopen[day.d]||got,st=kidStats(),fx=S.fx||{},out=[];S.fx=null;
+  var K=KUI[S.lang],day=KIDS[S.kday],c=day[S.lang],got=!!S.kdone[day.d],opened=true,st=kidStats(),fx=S.fx||{},out=[];S.fx=null;
   out.push(el("div",{class:"stats"},[
     el("div",{class:"chip streak"},[svg(ICON.flame,"0 0 24 24"),st.streak?st.streak+K.streak[0]:K.streak[1]]),
     el("div",{class:"chip coins"},[svg(ICON.coin,"0 0 24 24"),st.pts+K.coins])]));
