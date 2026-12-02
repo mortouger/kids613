@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://kids613.com/logo.jpg">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Kids first. One column, phone width. The sticker album is the loud part; everything else stays quiet and flat.
    Type: Poppins (Rubik only for Hebrew script). Sizes on the Tailwind scale. Spacing 2 4 8 12 16 24 32 40 48. */
@@ -17,7 +17,7 @@
   --bg:#EEF5FF; --surface:#FFFFFF; --ink:#16203B; --muted:#5A6684; --line:#D5E0F2;
   --sun:#FFC93C; --sun-soft:#FFF3CF; --berry:#F04E6A; --leaf:#16A56B; --leaf-soft:#DDF6EA; --sky:#2F6BFF; --sky-soft:#DFE9FF; --grape:#7C4DF0;
   --h1a:#000000; --h1b:#666666; --on-sun:#16203B;
-  --font:"Poppins","Rubik",system-ui,sans-serif; --ease:cubic-bezier(0.22,1,0.36,1);
+  --font:"Fredoka","Rubik",system-ui,sans-serif; --ease:cubic-bezier(0.22,1,0.36,1);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -210,6 +210,100 @@ tr:last-child td{border-bottom:0}
 .wheelc .result{font:600 18px/28px var(--font);color:var(--leaf)}
 .kcard.book{background:var(--sun-soft);border:1px solid var(--sun)}
 @media (prefers-reduced-motion: reduce){.wheel,.bar i{transition:none}.tile.wrong{animation:none}}
+
+/* ===== Kids613 look v2: warm page, navy ink, sun and sky accents, side menu, colour-coded lesson blocks ===== */
+:root{--bg:#FFF9EE;--surface:#FFFFFF;--ink:#14254F;--muted:#5B678A;--line:#EFE3CB;--sun:#FFC62E;--sun-soft:#FFF1C7;--sky:#1E88E5;--sky-soft:#E3F1FF;--leaf:#12905C;--leaf-soft:#E2F7EA;--grape:#7C4DF0;--grape-soft:#EFE8FF;--pink-soft:#FFE6F0;--btn:#14254F;--on-btn:#FFFFFF;--gold:#E89B00;--shadow:0 2px 0 rgba(20,37,79,.05),0 10px 24px rgba(20,37,79,.07)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1728;--surface:#1A2540;--ink:#F3F6FF;--muted:#A9B4D0;--line:#2B3A5C;--sun:#FFC62E;--sun-soft:#3A3013;--sky:#6CB8FF;--sky-soft:#17304F;--leaf:#4FD39A;--leaf-soft:#173527;--grape:#A98BFF;--grape-soft:#2A2350;--pink-soft:#3B1F2C;--btn:#FFC62E;--on-btn:#14254F;--gold:#FFC62E;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1728;--surface:#1A2540;--ink:#F3F6FF;--muted:#A9B4D0;--line:#2B3A5C;--sun:#FFC62E;--sun-soft:#3A3013;--sky:#6CB8FF;--sky-soft:#17304F;--leaf:#4FD39A;--leaf-soft:#173527;--grape:#A98BFF;--grape-soft:#2A2350;--pink-soft:#3B1F2C;--btn:#FFC62E;--on-btn:#14254F;--gold:#FFC62E;--shadow:none;color-scheme:dark}
+.wrap{max-width:1120px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:24px;align-items:start;padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.mark{font:700 34px/36px var(--font);direction:ltr}
+.mark b{color:var(--gold)}
+.mark i{font-style:normal;font-size:18px;color:var(--sky)}
+.mark small{display:block;margin-top:4px;font:500 12px/16px var(--font);color:var(--muted)}
+.side .lang{align-self:flex-start}
+.snav{display:flex;flex-direction:column;gap:4px}
+.snav button{border:0;background:transparent;border-radius:16px;padding:12px;text-align:start;font:600 16px/24px var(--font);color:var(--ink);display:flex;gap:12px;align-items:center}
+.snav button:hover{background:var(--sun-soft)}
+.buddy{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.buddy b{font:700 18px/28px var(--font)}
+.buddy .chip{align-self:flex-start}
+.stats.mob{display:none}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center;box-shadow:var(--shadow)}
+.hero .eye{display:inline-block;background:var(--sun-soft);border:1px solid var(--sun);border-radius:9999px;padding:4px 16px;font:600 14px/20px var(--font)}
+.hero h1{font:700 36px/40px var(--font);margin-top:12px}
+.hero h1 span{display:block;color:var(--sky)}
+.hero p{font:400 18px/28px var(--font);color:var(--muted);margin-top:8px}
+.hero img{display:block;width:100%;height:auto;border-radius:24px;background:#000000}
+.datebar{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.datebar .row1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.datebar .d{flex:1 1 160px;min-width:0;font:600 18px/28px var(--font)}
+.datebar .d small{display:block;font:500 14px/20px var(--font);color:var(--muted)}
+.datebar .count{font:500 14px/20px var(--font);color:var(--muted);text-align:center}
+.hd{background:var(--sun-soft);border:1px solid var(--sun);border-radius:12px;padding:4px 12px;font:600 14px/20px var(--font)}
+.pbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:9999px;padding:8px 16px;font:600 14px/20px var(--font);color:var(--ink)}
+.pbtn svg{width:16px;height:16px}
+.pbtn.go{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dayp{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px/16px var(--font);color:var(--muted)}
+.dayp svg{width:32px;height:32px}
+.dayp.locked circle{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:4 4;opacity:.5}
+.dayp[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.dayp[aria-pressed="true"].locked circle{stroke:var(--on-btn);opacity:.7}
+.dayp.now span::after{content:"";display:block;width:4px;height:4px;border-radius:9999px;background:var(--sun);margin:2px auto 0}
+.dayp.pop svg{animation:pop .8s var(--ease)}
+.steps{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.steps b{flex:none;background:var(--sky-soft);border-radius:9999px;padding:4px 12px;font:700 16px/24px var(--font);font-variant-numeric:tabular-nums}
+.steps span{font:500 14px/20px var(--font);color:var(--muted)}
+.steps .bar{flex:1 1 120px}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lhead .ico{flex:none;width:48px;height:48px;border-radius:16px;background:var(--sun-soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+.lhead .t{flex:1 1 160px;min-width:0}
+.lhead h2{font:700 24px/32px var(--font)}
+.lhead small{font:500 14px/20px var(--font);color:var(--muted)}
+.tip{background:var(--bg);border:1px dashed var(--line);border-radius:16px;padding:8px 12px;font:500 14px/20px var(--font);color:var(--muted)}
+.blk{border-radius:24px;padding:16px;display:flex;gap:12px;background:var(--bg);border:1px solid transparent}
+.blk .e{flex:none;font-size:24px;line-height:32px}
+.blk .c{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.blk h3{margin:0;font:700 16px/24px var(--font);color:var(--muted)}
+.blk p{font:400 18px/30px var(--font)}
+.blk.y{background:var(--sun-soft);border-color:var(--sun)}
+.blk.y p{font:600 20px/30px var(--font)}
+.blk.b{background:var(--sky-soft)}
+.blk.g{background:var(--leaf-soft)}
+.blk.v{background:var(--grape-soft)}
+.blk.p{background:var(--pink-soft)}
+.term{border:0;background:var(--sun);color:#14254F;border-radius:8px;padding:0 6px;font:inherit;font-weight:600}
+.dict{display:flex;flex-wrap:wrap;gap:8px}
+.dict button{border:1px solid var(--line);background:var(--surface);border-radius:9999px;padding:4px 12px;font:600 14px/20px var(--font);color:var(--ink)}
+.termpop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;width:min(520px,calc(100% - 32px));background:var(--btn);color:var(--on-btn);border-radius:24px;padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.termpop div{flex:1;min-width:0}
+.termpop b{display:block;font:700 18px/28px var(--font)}
+.termpop span{font:400 16px/24px var(--font)}
+.termpop button{flex:none;border:0;border-radius:9999px;background:var(--on-btn);color:var(--btn);padding:4px 12px;font:600 14px/20px var(--font)}
+h2.sec{font:700 24px/32px var(--font);padding-top:16px;scroll-margin-top:16px}
+.ghead{scroll-margin-top:16px}
+.kcard,.level,.fullcard,.world,.card{box-shadow:var(--shadow)}
+.kcard h2{font-weight:700}
+.sticker{border-radius:9999px;padding:16px 24px;font:700 20px/28px var(--font);box-shadow:0 4px 0 rgba(20,37,79,.18)}
+.opt{border-radius:16px;padding:12px 16px;background:var(--surface);display:flex;align-items:center;gap:12px}
+.opts{counter-reset:o}
+.opts .opt{counter-increment:o}
+.opts .opt::before{content:counter(o,upper-alpha);flex:none;width:28px;height:28px;border-radius:9999px;background:var(--sun-soft);color:var(--ink);display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--font)}
+:root[lang="he"] .opts .opt::before{content:counter(o,hebrew)}
+.tfb .opt,.terms .opt{justify-content:center}
+@media (max-width:860px){
+ .wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:16px 64px}
+ .side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+ .side .lang{align-self:center}
+ .snav{flex-direction:row;flex-wrap:wrap;width:100%;gap:8px}
+ .snav button{padding:8px 12px;gap:8px;font:600 14px/20px var(--font);background:var(--surface);border:1px solid var(--line);border-radius:9999px}
+ .buddy{display:none}
+ .stats.mob{display:flex}
+}
+@media (max-width:640px){.hero{grid-template-columns:minmax(0,1fr);padding:16px}.hero img{order:-1}.hero h1{font:700 30px/36px var(--font)}.dayp svg{width:28px;height:28px}}
 </style>
 </head>
 <body>
@@ -443,14 +537,14 @@ function viewMembers(){
 
 /* ---------- kids: Sefer HaMitzvos ---------- */
 var KUI={
- en:{tab:"Mitzvah",games:"Play and earn points",gamesSub:"Four short games about today's mitzvah. Finish them all to unlock the bonus wheel.",todayPts:"Today: ",ofPts:" points",
+ en:{tab:"Mitzvah",heroEye:"Sefer HaMitzvos for kids, every day",heroA:"Today we learn:",heroSub:"Read the lesson, play the games and earn points!",today:"Back to today",steps:"steps done today",lessonT:"Today's lesson",tip:"Tap a highlighted word to see what it means.",nLesson:"Lesson",nGames:"Games",nProg:"My progress",nParents:"For parents",progT:"Your progress",parT:"For parents",hello:"Hello, friend!",ok:"Got it",games:"Play and earn points",gamesSub:"Four short games about today's mitzvah. Finish them all to unlock the bonus wheel.",todayPts:"Today: ",ofPts:" points",
   lvl:"Level ",toNext:" points to ",top:"Top level reached",tf:"True or false?",tTrue:"True",tFalse:"False",match:"Match the words",matchHow:"Tap a word, then tap what it means.",
   scr:"Unscramble the word",scrHow:"Tap the letters in the right order.",hint:"Hint: ",done:"Done. Points earned.",wheel:"Bonus wheel",wheelLock:"Get your sticker and finish all four games to spin.",spin:"Spin the wheel",won:"Bonus: ",
   badges:["First sticker","3 day streak","Perfect day","Whole week"],book:"From the book",bookBy:"Sefer HaMitzvos for Youth, by Malka Touger",bookNote:"Today's explanation follows her approach. Tap to read her own words on Chabad.org.",full:"The full mitzvah",box:"Tap to open today's mitzvah",rule:"Today's mitzvah",src:"The Rambam's own words, in Hebrew",srcNote:"Opens the full Hebrew text on Sefaria. On the real site the text shows right here.",pos:"Positive ",neg:"Negative ",words:"Words to know",why:"Why does the Torah say this?",now:"What it looks like today",boxSub:"A new one every day",read:"Read it to me",stop:"Stop",quiz:"Quick quiz",yes:"Correct. You earned 10 points",no:"Not quite. Try another one",streak:[" day streak","Start your streak today"],coins:" points",trophy:"You collected the whole week.",whenDay:"Day ",fullHint:"For parents and older kids",show:"Show",hide:"Hide",later:"Coming later: Chumash, Tehillim, Tanya and Rambam.",eyebrow:"Mitzvah of the day",day:"Day",story:"The story",mission:"Today's mission",ask:"Ask at the table",
   get:"I learned it. Give me my sticker and 20 points",got:"Sticker earned. Tap to take it back",count:["No stickers yet this week","1 sticker this week"," stickers this week"],
   parents:"For parents: ",remind:"Set a daily reminder",draft:"Prototype content. Every story is a draft to be reviewed before going live.",
   wd:["Fri","Shab","Sun","Mon","Tue","Wed","Thu"]},
- he:{tab:"מצווה",games:"משחקים וצוברים נקודות",gamesSub:"ארבעה משחקים קצרים על המצווה של היום. מסיימים את כולם ופותחים את גלגל הבונוס.",todayPts:"היום: ",ofPts:" נקודות",
+ he:{tab:"מצווה",heroEye:"ספר המצוות לילדים, בכל יום",heroA:"היום לומדים:",heroSub:"קוראים את השיעור, משחקים וצוברים נקודות!",today:"חזרה להיום",steps:"שלבים הושלמו היום",lessonT:"השיעור של היום",tip:"לחצו על מילה מודגשת כדי לראות מה הפירוש שלה.",nLesson:"שיעור",nGames:"משחקים",nProg:"ההתקדמות שלי",nParents:"להורים",progT:"ההתקדמות שלכם",parT:"להורים",hello:"שלום, חברים!",ok:"הבנתי",games:"משחקים וצוברים נקודות",gamesSub:"ארבעה משחקים קצרים על המצווה של היום. מסיימים את כולם ופותחים את גלגל הבונוס.",todayPts:"היום: ",ofPts:" נקודות",
   lvl:"שלב ",toNext:" נקודות עד ",top:"הגעתם לשלב הגבוה ביותר",tf:"נכון או לא נכון?",tTrue:"נכון",tFalse:"לא נכון",match:"התאימו את המילים",matchHow:"לחצו על מילה, ואז על הפירוש שלה.",
   scr:"סדרו את המילה",scrHow:"לחצו על האותיות לפי הסדר.",hint:"רמז: ",done:"סיימתם. קיבלתם נקודות.",wheel:"גלגל הבונוס",wheelLock:"קבלו מדבקה וסיימו את ארבעת המשחקים כדי לסובב.",spin:"סובבו את הגלגל",won:"בונוס: ",
   badges:["מדבקה ראשונה","3 ימים ברצף","יום מושלם","שבוע שלם"],book:"מתוך הספר",bookBy:"ספר המצוות לילדים, מאת מלכה טאוגר",bookNote:"ההסבר של היום הולך בדרך שלה. לחצו כדי לקרוא את דבריה באתר חב״ד (באנגלית).",full:"המצווה המלאה",box:"לחצו לפתיחת המצווה של היום",rule:"המצווה של היום",src:"לשון הרמב״ם בספר המצוות",srcNote:"נפתח בטקסט המלא בספריא. באתר האמיתי הטקסט יופיע כאן.",pos:"מצוות עשה ",neg:"מצוות לא תעשה ",words:"מילים שכדאי להכיר",why:"למה התורה אומרת כך?",now:"איך זה נראה היום",boxSub:"כל יום מצווה חדשה",read:"הקריאו לי",stop:"עצור",quiz:"חידון קצר",yes:"נכון. הרווחתם 10 נקודות",no:"לא בדיוק. נסו תשובה אחרת",streak:[" ימים ברצף","התחילו רצף היום"],coins:" נקודות",trophy:"אספתם את כל השבוע.",whenDay:"יום ",fullHint:"להורים ולילדים גדולים",show:"הצג",hide:"הסתר",later:"בהמשך: חומש, תהלים, תניא ורמב״ם.",eyebrow:"המצווה היומית",day:"יום",story:"הסיפור",mission:"המשימה של היום",ask:"שאלה לשולחן",
@@ -757,37 +851,51 @@ function gamesBlock(day,K,fx,rv){
 
 function saveKids(){lsSet("kv.kdone."+WEEK,S.kdone);lsSet("kv.kquiz."+WEEK,S.kquiz);lsSet("kv.kopen."+WEEK,S.kopen);lsSet("kv.kg."+WEEK,S.kg);if(S.member)queueSave()}
 
+function chips(st,K){return[el("div",{class:"chip streak"},[svg(ICON.flame,"0 0 24 24"),st.streak?st.streak+K.streak[0]:K.streak[1]]),el("div",{class:"chip coins"},[svg(ICON.coin,"0 0 24 24"),st.pts+K.coins])]}
+function termKeys(w){var a=[];var base=w.replace(/\(([^)]+)\)/,function(m,x){a.push(x);return""});a.push(base);return a.map(function(x){return x.trim()}).filter(function(x){return x.length>2})}
+function hl(text,W,seen){var he=S.lang==="he",best=null;
+  W.forEach(function(w){if(seen[w[0]])return;termKeys(w[0]).forEach(function(k){
+    var q=k.replace(/[.*+?^$()|[\]\\]/g,"\\$&"),re=he?new RegExp("(^|[^\\u0590-\\u05FF])([\\u05D4\\u05D5\\u05D1\\u05DC\\u05DB\\u05E9]{0,2}"+q+")(?![\\u0590-\\u05FF])"):new RegExp("(^|[^A-Za-z])("+q+"s?)(?![A-Za-z])","i"),m=re.exec(text);
+    if(m){var at=m.index+m[1].length;if(!best||at<best.at||(at===best.at&&m[2].length>best.len))best={at:at,len:m[2].length,w:w}}})});
+  if(!best)return[text];
+  seen[best.w[0]]=1;var w=best.w;
+  return[text.slice(0,best.at),el("button",{type:"button",class:"term",text:text.substr(best.at,best.len),onclick:function(){S.term=w;render()}})].concat(hl(text.slice(best.at+best.len),W,seen))}
+function canListen(){return !!S.tts||("speechSynthesis" in window&&"SpeechSynthesisUtterance" in window)}
+function listen(text){var he=S.lang==="he";
+  if(S.speaking){try{if(S.tts)S.tts.stop();else speechSynthesis.cancel()}catch(e){}S.speaking=false;render();return}
+  S.speaking=true;render();function end(){if(S.speaking){S.speaking=false;render()}}
+  if(S.tts){S.tts.speak(text,{language:he?"he":"en",rate:0.9}).catch(function(){}).then(end);return}
+  try{var u=new SpeechSynthesisUtterance(text);u.lang=he?"he-IL":"en-US";u.rate=0.9;u.onend=end;u.onerror=end;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){end()}}
 function viewKids(){
-  var K=KUI[S.lang],day=KIDS[S.kday],c=day[S.lang],got=!!S.kdone[day.d],opened=true,st=kidStats(),fx=S.fx||{},out=[];S.fx=null;
-  out.push(el("div",{class:"stats"},[
-    el("div",{class:"chip streak"},[svg(ICON.flame,"0 0 24 24"),st.streak?st.streak+K.streak[0]:K.streak[1]]),
-    el("div",{class:"chip coins"},[svg(ICON.coin,"0 0 24 24"),st.pts+K.coins])]));
-  out.push(levelCard(st,K));
-  out.push(el("div",{class:"kid-h"},[el("div",{class:"when",text:K.whenDay+day.n+", "+c.date}),el("h1",{text:opened?c.title:K.eyebrow})]));
-  var album=[el("div",{class:"slots"},KIDS.map(function(x,i){var has=!!S.kdone[x.d];
-    return el("button",{type:"button",class:"slot"+(has?"":" locked")+(x.d===TODAY?" now":"")+(fx.pop===x.d?" pop":""),"aria-pressed":i===S.kday?"true":"false","aria-label":x[S.lang].date+(has||S.kopen[x.d]?": "+x[S.lang].title:""),onclick:function(){S.kday=i;S.kfull=false;render()}},[has?stickerArt(i):svg('<circle cx="20" cy="20" r="18"/>'),el("span",{text:K.wd[i]})])})),
+  var K=KUI[S.lang],L=S.lang,day=KIDS[S.kday],c=day[L],X=EXP[day.n][L],d=day.d,g=S.kg,got=!!S.kdone[d],st=kidStats(),fx=S.fx||{},out=[],seen={},rv="",ti=-1;S.fx=null;
+  KIDS.forEach(function(x,i){if(x.d===TODAY)ti=i});
+  function blk(k,e,title,paras){return el("div",{class:"blk "+k},[el("span",{class:"e","aria-hidden":"true",text:e}),el("div",{class:"c"},[el("h3",{text:title})].concat(paras.map(function(t){return el("p",null,hl(t,X.words,seen))})))])}
+  out.push(el("section",{class:"hero"},[el("div",null,[el("span",{class:"eye",text:K.heroEye}),el("h1",null,[d===TODAY?K.heroA:K.whenDay+day.n,el("span",{text:c.title})]),el("p",{text:K.heroSub})]),
+    el("img",{src:"logo.jpg",width:"960",height:"640",alt:"Kids613.com"})]));
+  out.push(el("div",{class:"stats mob"},chips(st,K)));
+  var bar=[el("div",{class:"row1"},[el("div",{class:"d"},[new Date(d+"T12:00:00").toLocaleDateString(L==="he"?"he-IL":"en-US",{weekday:"long",month:"long",day:"numeric"}),el("small",{text:K.whenDay+day.n})]),el("span",{class:"hd",text:c.date}),
+      ti<0||ti===S.kday?null:el("button",{type:"button",class:"pbtn go",text:K.today,onclick:function(){S.kday=ti;S.kfull=false;render()}})]),
+    el("div",{class:"days"},KIDS.map(function(x,i){var has=!!S.kdone[x.d];
+      return el("button",{type:"button",class:"dayp"+(has?"":" locked")+(x.d===TODAY?" now":"")+(fx.pop===x.d?" pop":""),"aria-pressed":i===S.kday?"true":"false","aria-label":x[L].date+": "+x[L].title,onclick:function(){S.kday=i;S.kfull=false;S.term=null;render()}},[has?stickerArt(i):svg('<circle cx="20" cy="20" r="18"/>'),el("span",{text:K.wd[i]})])})),
     el("div",{class:"count",text:st.n===0?K.count[0]:st.n===1?K.count[1]:st.n+K.count[2]})];
-  if(st.n===KIDS.length)album.push(el("div",{class:"trophy"},[svg(ICON.trophy,"0 0 32 32"),K.trophy]));
-  out.push(el("div",{class:"album"},album));
-  if(!opened){
-    out.push(el("button",{type:"button",class:"mystery",onclick:function(){S.kopen[day.d]=true;S.fx={open:true};saveKids();render()}},[svg(ICON.box,"0 0 64 64"),el("b",{text:K.box}),el("span",{text:K.boxSub})]));
-    out.push(el("p",{class:"draft",text:K.draft+" "+K.later}));
-    return out}
-  var rv=fx.open?" reveal":"";
-  var head=[el("h2",{text:K.story})];
-  if(S.tts)head.push(el("button",{type:"button",class:"speak",onclick:function(){
-    if(S.speaking){try{S.tts.stop()}catch(e){}S.speaking=false;render();return}
-    S.speaking=true;render();S.tts.speak([c.title,EXP[day.n][S.lang].rule].concat(EXP[day.n][S.lang].story).join(" "),{language:S.lang==="he"?"he":"en",rate:0.9}).catch(function(){}).then(function(){S.speaking=false;render()})}},[svg(ICON.speaker,"0 0 24 24"),S.speaking?K.stop:K.read]));
-  var X=EXP[day.n][S.lang];
-  out.push(el("div",{class:"kcard rule"+rv},[el("h2",{text:K.rule}),el("p",{text:X.rule})]));
-  out.push(el("div",{class:"kcard words"+rv},[el("h2",{text:K.words}),el("dl",null,[].concat.apply([],X.words.map(function(w){return[el("dt",{text:w[0]}),el("dd",{text:w[1]})]})))]));
-  out.push(el("div",{class:"kcard story"+rv},[el("div",{class:"row"},head)].concat(X.story.map(function(t){return el("p",{text:t})}))));
-  out.push(el("div",{class:"kcard why"+rv},[el("h2",{text:K.why}),el("p",{text:X.why})]));
-  out.push(el("div",{class:"kcard ask"+rv},[el("h2",{text:K.now}),el("p",{text:X.now})]));
-  out.push(el("div",{class:"kcard mission"+rv},[el("h2",{text:K.mission}),el("p",{text:c.mission})]));
+  if(st.n===KIDS.length)bar.push(el("div",{class:"trophy"},[svg(ICON.trophy,"0 0 32 32"),K.trophy]));
+  out.push(el("div",{class:"datebar"},bar));
+  var sd=[got,S.kquiz[d],g[d+".tf0"]&&g[d+".tf1"],g[d+".mt"],g[d+".sc"],g[d+".wh"]].filter(Boolean).length;
+  out.push(el("div",{class:"steps"},[el("b",{dir:"ltr",text:sd+"/6"}),el("span",{text:K.steps}),el("div",{class:"bar"},[el("i",{style:"width:"+Math.round(sd/6*100)+"%"})])]));
+  var say=[c.title,X.rule].concat(X.story,[X.why,X.now,c.mission]).join(" ");
+  out.push(el("section",{class:"lesson",id:"lesson"},[
+    el("div",{class:"lhead"},[el("span",{class:"ico","aria-hidden":"true",text:"📖"}),el("div",{class:"t"},[el("h2",{text:K.lessonT}),el("small",{text:c.num+" · "+c.src})]),
+      canListen()?el("button",{type:"button",class:"pbtn",onclick:function(){listen(say)}},[svg(ICON.speaker,"0 0 24 24"),S.speaking?K.stop:K.read]):null]),
+    el("div",{class:"tip",text:"💡 "+K.tip}),
+    blk("y","📜",K.rule,[X.rule]),blk("b","📚",K.story,X.story),blk("g","🌱",K.why,[X.why]),blk("v","🏠",K.now,[X.now]),
+    el("div",{class:"blk p"},[el("span",{class:"e","aria-hidden":"true",text:"🎯"}),el("div",{class:"c"},[el("h3",{text:K.mission}),el("p",{text:c.mission})])]),
+    el("div",{class:"blk"},[el("span",{class:"e","aria-hidden":"true",text:"🔤"}),el("div",{class:"c"},[el("h3",{text:K.words}),el("div",{class:"dict"},X.words.map(function(w){return el("button",{type:"button",text:w[0],onclick:function(){S.term=w;render()}})}))])])]));
   out.push(el("button",{type:"button",class:"sticker"+(got?" got":""),"aria-pressed":got?"true":"false",text:got?K.got:K.get,onclick:function(){S.kdone[day.d]=!got;if(!got){S.fx={pop:day.d};confetti()}saveKids();render()}}));
   out.push.apply(out,gamesBlock(day,K,fx,rv));
+  out.forEach(function(n){if(n.className==="ghead")n.id="games"});
+  out.push(el("h2",{class:"sec",id:"progress",text:K.progT}),el("div",{class:"stats"},chips(st,K)),levelCard(st,K));
   out.push(el("div",{class:"kcard table"+rv},[el("h2",{text:K.ask}),el("p",{text:c.ask})]));
+  out.push(el("h2",{class:"sec",id:"parents",text:K.parT}));
   var fopen=!!S.kfull,fbody=[el("button",{type:"button",class:"fullbtn","aria-expanded":fopen?"true":"false",onclick:function(){S.kfull=!fopen;render()}},[el("span",null,[el("b",{text:K.full}),el("small",{text:K.fullHint})]),el("span",{class:"tog",text:fopen?K.hide:K.show})])];
   if(fopen)fbody.push(el("ul",null,FULL[day.n][S.lang].map(function(t){return el("li",{text:t})})));
   out.push(el("div",{class:"fullcard"},fbody));
@@ -831,13 +939,19 @@ function render(){
   if(S.view==="members"&&!showMembers)S.view="kids";
   function langBtn(v,label){return el("button",{type:"button","aria-pressed":S.lang===v?"true":"false",text:label,onclick:function(){S.lang=v;lsSet("kv.lang",v);S.msg="";if(S.member)queueSave();render()}})}
   function tab(v,label){return el("a",{href:"#"+v,"aria-current":S.view===v?"page":null,text:label})}
-  var kids=[
-    el("img",{class:"logo",src:"logo.jpg",width:"1104",height:"736",alt:"Kids613.com. Learn Sefer HaMitzvos daily"}),
-    el("div",{class:"top"},[el("div",{class:"brand"},[el("small",{text:T.tag})]),el("div",{class:"lang",role:"group","aria-label":"Language"},[langBtn("en","EN"),langBtn("he","עב")])]),
-    el("nav",{"aria-label":"Sections"},[tab("kids",KUI[S.lang].tab),showRem?tab("reminders",T.account):null,showMembers?tab("members",T.members):null])];
+  var K2=KUI[S.lang];
+  function nb(id,e,label){return el("button",{type:"button",onclick:function(){var n=document.getElementById(id);if(n)n.scrollIntoView({behavior:"smooth",block:"start"})}},[el("span",{"aria-hidden":"true",text:e}),label])}
+  var side=el("aside",{class:"side"},[
+    el("div",{class:"mark"},["Kids",el("b",{text:"613"}),el("i",{text:".com"}),el("small",{text:T.tag})]),
+    el("div",{class:"lang",role:"group","aria-label":"Language"},[langBtn("en","EN"),langBtn("he","עב")]),
+    showRem?el("nav",{"aria-label":"Sections"},[tab("kids",K2.tab),tab("reminders",T.account),showMembers?tab("members",T.members):null]):null,
+    S.view==="kids"?el("div",{class:"snav"},[nb("lesson","📖",K2.nLesson),nb("games","🎮",K2.nGames),nb("progress","⭐",K2.nProg),nb("parents","👪",K2.nParents)]):null,
+    el("div",{class:"buddy"},[el("b",{text:K2.hello})].concat(chips(kidStats(),K2)))]);
   var body=S.view==="reminders"?viewAccount():S.view==="members"?viewMembers():S.view==="today"?viewToday():viewKids();
   if(S.view==="kids")body.push(worldCard());
-  app.replaceChildren.apply(app,kids.concat(body).filter(Boolean));
+  var parts=[side,el("main",{class:"main"},body.filter(Boolean))];
+  if(S.term&&S.view==="kids")parts.push(el("div",{class:"termpop",role:"status"},[el("div",null,[el("b",{text:S.term[0]}),el("span",{text:S.term[1]})]),el("button",{type:"button",text:K2.ok,onclick:function(){S.term=null;render()}})]));
+  app.replaceChildren.apply(app,parts);
 }
 function route(){var h=(location.hash||"").replace("#","");S.view=(S.cloud&&(h==="reminders"||h==="members"))?h:"kids";S.msg="";if(S.view==="members"&&S.isOwner)loadMembers();render()}
 window.addEventListener("hashchange",route);
