@@ -6,8 +6,8 @@
 <title>Kids613</title>
 <meta name="description" content="Kids613: learn Sefer HaMitzvos every day, with games, points and stickers. English and Hebrew.">
 <meta property="og:title" content="Kids613">
-<meta property="og:image" content="https://kids613.com/Kids613.com%20Sefer%20Learning%20Adventure.png">
-<link rel="icon" href="Kids613.com%20Sefer%20Learning%20Adventure.png">
+<meta property="og:image" content="https://kids613.com/logo.jpg">
+<link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -832,7 +832,7 @@ function render(){
   function langBtn(v,label){return el("button",{type:"button","aria-pressed":S.lang===v?"true":"false",text:label,onclick:function(){S.lang=v;lsSet("kv.lang",v);S.msg="";if(S.member)queueSave();render()}})}
   function tab(v,label){return el("a",{href:"#"+v,"aria-current":S.view===v?"page":null,text:label})}
   var kids=[
-    el("img",{class:"logo",src:"Kids613.com%20Sefer%20Learning%20Adventure.png",width:"1104",height:"736",alt:"Kids613.com. Learn Sefer HaMitzvos daily"}),
+    el("img",{class:"logo",src:"logo.jpg",width:"1104",height:"736",alt:"Kids613.com. Learn Sefer HaMitzvos daily"}),
     el("div",{class:"top"},[el("div",{class:"brand"},[el("small",{text:T.tag})]),el("div",{class:"lang",role:"group","aria-label":"Language"},[langBtn("en","EN"),langBtn("he","עב")])]),
     el("nav",{"aria-label":"Sections"},[tab("kids",KUI[S.lang].tab),showRem?tab("reminders",T.account):null,showMembers?tab("members",T.members):null])];
   var body=S.view==="reminders"?viewAccount():S.view==="members"?viewMembers():S.view==="today"?viewToday():viewKids();
