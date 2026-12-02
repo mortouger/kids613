@@ -884,8 +884,7 @@ function viewKids(){
   out.push(el("div",{class:"steps"},[el("b",{dir:"ltr",text:sd+"/6"}),el("span",{text:K.steps}),el("div",{class:"bar"},[el("i",{style:"width:"+Math.round(sd/6*100)+"%"})])]));
   var say=[c.title,X.rule].concat(X.story,[X.why,X.now,c.mission]).join(" ");
   out.push(el("section",{class:"lesson",id:"lesson"},[
-    el("div",{class:"lhead"},[el("span",{class:"ico","aria-hidden":"true",text:"📖"}),el("div",{class:"t"},[el("h2",{text:K.lessonT}),el("small",{text:c.num+" · "+c.src})]),
-      canListen()?el("button",{type:"button",class:"pbtn",onclick:function(){listen(say)}},[svg(ICON.speaker,"0 0 24 24"),S.speaking?K.stop:K.read]):null]),
+    el("div",{class:"lhead"},[el("span",{class:"ico","aria-hidden":"true",text:"📖"}),el("div",{class:"t"},[el("h2",{text:K.lessonT}),el("small",{text:c.num+" · "+c.src})])]),
     el("div",{class:"tip",text:"💡 "+K.tip}),
     blk("y","📜",K.rule,[X.rule]),blk("b","📚",K.story,X.story),blk("g","🌱",K.why,[X.why]),blk("v","🏠",K.now,[X.now]),
     el("div",{class:"blk p"},[el("span",{class:"e","aria-hidden":"true",text:"🎯"}),el("div",{class:"c"},[el("h3",{text:K.mission}),el("p",{text:c.mission})])]),
@@ -945,7 +944,6 @@ function render(){
     el("div",{class:"mark"},["Kids",el("b",{text:"613"}),el("i",{text:".com"}),el("small",{text:T.tag})]),
     el("div",{class:"lang",role:"group","aria-label":"Language"},[langBtn("en","EN"),langBtn("he","עב")]),
     showRem?el("nav",{"aria-label":"Sections"},[tab("kids",K2.tab),tab("reminders",T.account),showMembers?tab("members",T.members):null]):null,
-    S.view==="kids"?el("div",{class:"snav"},[nb("lesson","📖",K2.nLesson),nb("games","🎮",K2.nGames),nb("progress","⭐",K2.nProg),nb("parents","👪",K2.nParents)]):null,
     el("div",{class:"buddy"},[el("b",{text:K2.hello})].concat(chips(kidStats(),K2)))]);
   var body=S.view==="reminders"?viewAccount():S.view==="members"?viewMembers():S.view==="today"?viewToday():viewKids();
   if(S.view==="kids")body.push(worldCard());
