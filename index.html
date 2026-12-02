@@ -903,6 +903,7 @@ function viewKids(){
   out.push(el("div",{class:"kcard table"},[el("h2",{text:K.src}),el("div",{class:"srcs"},SRC[day.n].map(function(m){
     return el("a",{class:"ghost",target:"_blank",rel:"noopener",href:"https://www.sefaria.org/Sefer_HaMitzvot%2C_"+(m[0]==="P"?"Positive":"Negative")+"_Commandments."+m[1]+"?lang=he",text:(m[0]==="P"?K.pos:K.neg)+m[1]})})),el("div",{class:"note",text:K.srcNote})]));
   out.push(el("p",{class:"parents"},[K.parents+c.num+" ("+c.src+"). ",S.cloud?el("a",{href:"#reminders",text:K.remind}):null]));
+  out.push(el("button",{type:"button",class:"ghost",text:S.lang==="he"?(S.rst?"לחצו שוב כדי למחוק":"להתחיל מחדש: מחיקת ההתקדמות של השבוע במכשיר הזה"):(S.rst?"Tap again to clear it":"Start over: clear this week's progress on this device"),onclick:function(){if(!S.rst){S.rst=true;render();return}S.rst=false;S.kdone={};S.kquiz={};S.kg={};S.mt=null;S.sc=null;S.term=null;saveKids();render();window.scrollTo({top:0})}}));
   out.push(el("p",{class:"draft",text:K.draft+" "+K.later}));
   return out}
 
