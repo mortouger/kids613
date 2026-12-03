@@ -1008,7 +1008,6 @@ function viewKids(){
   out.push(el("div",{class:"kcard table"},[el("h2",{text:K.src}),el("div",{class:"srcs"},SRC[day.n].map(function(m){
     return el("a",{class:"ghost",target:"_blank",rel:"noopener",href:"https://www.sefaria.org/Sefer_HaMitzvot%2C_"+(m[0]==="P"?"Positive":"Negative")+"_Commandments."+m[1]+"?lang=he",text:(m[0]==="P"?K.pos:K.neg)+m[1]})})),el("div",{class:"note",text:K.srcNote})]));
   out.push(el("p",{class:"parents"},[K.parents+c.num+" ("+c.src+"). ",S.cloud?el("a",{href:"#reminders",text:K.remind}):null]));
-  out.push(el("p",{class:"parents"},[L==="he"?"Kids613 נמצא בשלב בטא. הערות ותיקונים יתקבלו בברכה. ":"Kids613 is in beta testing. Comments and corrections are welcome. ",el("a",{href:"#privacy",text:L==="he"?"פרטיות":"Privacy"})]));
   if(!locked)out.push(el("button",{type:"button",class:"ghost",text:S.lang==="he"?(S.rst?"לחצו שוב כדי למחוק":"להתחיל מחדש: מחיקת ההתקדמות של השבוע לילד הזה"):(S.rst?"Tap again to clear it":"Start over: clear this week's progress for this child"),onclick:function(){if(!S.rst){S.rst=true;render();return}S.rst=false;S.term=null;resetWeek();window.scrollTo({top:0})}}));
   return out}
 
@@ -1088,7 +1087,7 @@ function render(){
     showRem?el("nav",{"aria-label":"Sections"},[tab("kids",K2.tab),tab("reminders",T.account),showMembers?tab("members",T.members):null]):null,
     el("div",{class:"buddy"},[el("b",{text:K2.hello})].concat(chips(kidStats(),K2)))]);
   var body=S.view==="privacy"?viewPrivacy():S.view==="admin"?viewAdmin():S.view==="account"?viewFamily():S.view==="reminders"?viewAccount():S.view==="members"?viewMembers():S.view==="today"?viewToday():viewKids();
-  if(S.view==="kids")body.push(worldCard());
+  if(S.view==="kids"){body.push(worldCard());body.push(el("p",{class:"parents"},[S.lang==="he"?"Kids613 נמצא בשלב בטא. הערות ותיקונים יתקבלו בברכה: ":"Kids613 is in beta testing. Comments and corrections are welcome: ",el("a",{href:"mailto:hello@kids613.com",text:"hello@kids613.com"})," · ",el("a",{href:"#privacy",text:S.lang==="he"?"פרטיות":"Privacy"})]))}
   var parts=[side,el("main",{class:"main"},body.filter(Boolean))];
   if(S.term&&S.view==="kids")parts.push(el("div",{class:"termpop",role:"status"},[el("div",null,[el("b",{text:S.term[0]}),el("span",{text:S.term[1]})]),el("button",{type:"button",text:K2.ok,onclick:function(){S.term=null;render()}})]));
   app.replaceChildren.apply(app,parts);
