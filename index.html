@@ -325,6 +325,8 @@ a.pbtn{text-decoration:none;align-self:flex-start}
 .card .cta{align-self:flex-start}
 input[type=password]{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;font:400 16px/24px var(--font);width:100%}
 @media (max-width:860px){.acct{width:100%}}
+.locform{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.locform b{font:700 16px/24px var(--font)}
 </style>
 </head>
 <body>
@@ -562,14 +564,14 @@ var KUI={
  en:{tab:"Mitzvah",heroEye:"Sefer HaMitzvos for kids, every day",heroA:"Today we learn:",heroSub:"Read the lesson, play the games and earn points!",today:"Back to today",steps:"steps done today",lessonT:"Today's lesson",tip:"Tap a highlighted word to see what it means.",nLesson:"Lesson",nGames:"Games",nProg:"My progress",nParents:"For parents",progT:"Your progress",parT:"For parents",hello:"Hello, friend!",ok:"Got it",games:"Play and earn points",gamesSub:"Four short games about today's mitzvah. Finish them all to unlock the bonus wheel.",todayPts:"Today: ",ofPts:" points",
   lvl:"Level ",toNext:" points to ",top:"Top level reached",tf:"True or false?",tTrue:"True",tFalse:"False",match:"Match the words",matchHow:"Tap a word, then tap what it means.",
   scr:"Unscramble the word",scrHow:"Tap the letters in the right order.",hint:"Hint: ",done:"Done. Points earned.",wheel:"Bonus wheel",wheelLock:"Get your sticker and finish all four games to spin.",spin:"Spin the wheel",won:"Bonus: ",
-  badges:["First sticker","3 day streak","Perfect day","Whole week"],book:"From the book",bookBy:"Sefer HaMitzvos for Youth, by Malka Touger",bookNote:"Today's explanation follows her approach. Tap to read her own words on Chabad.org.",full:"The full mitzvah",box:"Tap to open today's mitzvah",rule:"Today's mitzvah",src:"The Rambam's own words, in Hebrew",srcNote:"Opens the full Hebrew text on Sefaria. On the real site the text shows right here.",pos:"Positive ",neg:"Negative ",words:"Words to know",why:"Why does the Torah say this?",now:"What it looks like today",boxSub:"A new one every day",read:"Read it to me",stop:"Stop",quiz:"Quick quiz",yes:"Correct. You earned 10 points",no:"Not quite. Try another one",streak:[" day streak","Start your streak today"],coins:" points",trophy:"You collected the whole week.",whenDay:"Day ",fullHint:"For parents and older kids",show:"Show",hide:"Hide",later:"Coming later: Chumash, Tehillim, Tanya and Rambam.",eyebrow:"Mitzvah of the day",day:"Day",story:"The story",mission:"Today's mission",ask:"Ask at the table",
+  badges:["First sticker","3 day streak","Perfect day","Whole week"],book:"From the book",bookBy:"Sefer HaMitzvos for Youth, by Malka Touger",bookNote:"Today's explanation follows her approach. Tap to read her own words on Chabad.org.",full:"The full mitzvah",box:"Tap to open today's mitzvah",rule:"Today's mitzvah",src:"The Rambam's own words, in Hebrew",srcNote:"Opens the full Hebrew text on Sefaria.",pos:"Positive ",neg:"Negative ",words:"Words to know",why:"Why does the Torah say this?",now:"What it looks like today",boxSub:"A new one every day",read:"Read it to me",stop:"Stop",quiz:"Quick quiz",yes:"Correct. You earned 10 points",no:"Not quite. Try another one",streak:[" day streak","Start your streak today"],coins:" points",trophy:"You collected the whole week.",whenDay:"Day ",fullHint:"For parents and older kids",show:"Show",hide:"Hide",later:"Coming later: Chumash, Tehillim, Tanya and Rambam.",eyebrow:"Mitzvah of the day",day:"Day",story:"The story",mission:"Today's mission",ask:"Ask at the table",
   get:"I learned it. Give me my sticker and 20 points",got:"Sticker earned. Tap to take it back",count:["No stickers yet this week","1 sticker this week"," stickers this week"],
   parents:"For parents: ",remind:"Set a daily reminder",draft:"Prototype content. Every story is a draft to be reviewed before going live.",
   wd:["Fri","Shab","Sun","Mon","Tue","Wed","Thu"]},
  he:{tab:"מצווה",heroEye:"ספר המצוות לילדים, בכל יום",heroA:"היום לומדים:",heroSub:"קוראים את השיעור, משחקים וצוברים נקודות!",today:"חזרה להיום",steps:"שלבים הושלמו היום",lessonT:"השיעור של היום",tip:"לחצו על מילה מודגשת כדי לראות מה הפירוש שלה.",nLesson:"שיעור",nGames:"משחקים",nProg:"ההתקדמות שלי",nParents:"להורים",progT:"ההתקדמות שלכם",parT:"להורים",hello:"שלום, חברים!",ok:"הבנתי",games:"משחקים וצוברים נקודות",gamesSub:"ארבעה משחקים קצרים על המצווה של היום. מסיימים את כולם ופותחים את גלגל הבונוס.",todayPts:"היום: ",ofPts:" נקודות",
   lvl:"שלב ",toNext:" נקודות עד ",top:"הגעתם לשלב הגבוה ביותר",tf:"נכון או לא נכון?",tTrue:"נכון",tFalse:"לא נכון",match:"התאימו את המילים",matchHow:"לחצו על מילה, ואז על הפירוש שלה.",
   scr:"סדרו את המילה",scrHow:"לחצו על האותיות לפי הסדר.",hint:"רמז: ",done:"סיימתם. קיבלתם נקודות.",wheel:"גלגל הבונוס",wheelLock:"קבלו מדבקה וסיימו את ארבעת המשחקים כדי לסובב.",spin:"סובבו את הגלגל",won:"בונוס: ",
-  badges:["מדבקה ראשונה","3 ימים ברצף","יום מושלם","שבוע שלם"],book:"מתוך הספר",bookBy:"ספר המצוות לילדים, מאת מלכה טאוגר",bookNote:"ההסבר של היום הולך בדרך שלה. לחצו כדי לקרוא את דבריה באתר חב״ד (באנגלית).",full:"המצווה המלאה",box:"לחצו לפתיחת המצווה של היום",rule:"המצווה של היום",src:"לשון הרמב״ם בספר המצוות",srcNote:"נפתח בטקסט המלא בספריא. באתר האמיתי הטקסט יופיע כאן.",pos:"מצוות עשה ",neg:"מצוות לא תעשה ",words:"מילים שכדאי להכיר",why:"למה התורה אומרת כך?",now:"איך זה נראה היום",boxSub:"כל יום מצווה חדשה",read:"הקריאו לי",stop:"עצור",quiz:"חידון קצר",yes:"נכון. הרווחתם 10 נקודות",no:"לא בדיוק. נסו תשובה אחרת",streak:[" ימים ברצף","התחילו רצף היום"],coins:" נקודות",trophy:"אספתם את כל השבוע.",whenDay:"יום ",fullHint:"להורים ולילדים גדולים",show:"הצג",hide:"הסתר",later:"בהמשך: חומש, תהלים, תניא ורמב״ם.",eyebrow:"המצווה היומית",day:"יום",story:"הסיפור",mission:"המשימה של היום",ask:"שאלה לשולחן",
+  badges:["מדבקה ראשונה","3 ימים ברצף","יום מושלם","שבוע שלם"],book:"מתוך הספר",bookBy:"ספר המצוות לילדים, מאת מלכה טאוגר",bookNote:"ההסבר של היום הולך בדרך שלה. לחצו כדי לקרוא את דבריה באתר חב״ד (באנגלית).",full:"המצווה המלאה",box:"לחצו לפתיחת המצווה של היום",rule:"המצווה של היום",src:"לשון הרמב״ם בספר המצוות",srcNote:"נפתח בטקסט המלא בספריא.",pos:"מצוות עשה ",neg:"מצוות לא תעשה ",words:"מילים שכדאי להכיר",why:"למה התורה אומרת כך?",now:"איך זה נראה היום",boxSub:"כל יום מצווה חדשה",read:"הקריאו לי",stop:"עצור",quiz:"חידון קצר",yes:"נכון. הרווחתם 10 נקודות",no:"לא בדיוק. נסו תשובה אחרת",streak:[" ימים ברצף","התחילו רצף היום"],coins:" נקודות",trophy:"אספתם את כל השבוע.",whenDay:"יום ",fullHint:"להורים ולילדים גדולים",show:"הצג",hide:"הסתר",later:"בהמשך: חומש, תהלים, תניא ורמב״ם.",eyebrow:"המצווה היומית",day:"יום",story:"הסיפור",mission:"המשימה של היום",ask:"שאלה לשולחן",
   get:"למדתי! תנו לי מדבקה ו 20 נקודות",got:"קיבלת מדבקה. לחיצה מבטלת",count:["עדיין אין מדבקות השבוע","מדבקה אחת השבוע"," מדבקות השבוע"],
   parents:"להורים: ",remind:"הגדרת תזכורת יומית",draft:"תוכן אב טיפוס. כל סיפור הוא טיוטה שתיבדק לפני העלייה לאוויר.",
   wd:["ו׳","ש״ק","א׳","ב׳","ג׳","ד׳","ה׳"]}
@@ -873,11 +875,14 @@ function gamesBlock(day,K,fx,rv){
 
 /* ---------- family accounts (Supabase): one parent account, a profile per child, progress saved per child ---------- */
 var SB_URL="https://rxfkzpafsbsjmroiwgnn.supabase.co",SB_KEY="sb_publishable_ZPPa-jjkBmgMekraPO9ObQ_sSe-0AYt",sb=null;
-S.user=null;S.fam=null;S.kids=[];S.kid=lsGet("k6.kid")||null;S.acct={mode:"up",name:"",email:"",pw:"",ok:false,kid:"",msg:"",busy:false,del:null};
+S.user=null;S.fam=null;S.kids=[];S.kid=lsGet("k6.kid")||null;S.acct={mode:"up",name:"",email:"",pw:"",ok:false,kid:"",msg:"",busy:false,del:null,city:"",region:"",country:""};S.map=[];
 var AUI={
- en:{lockT:"Sign in to play",lockKid:"Add a child to start",lockP:"Reading is open to everyone. A free family account saves stickers and points, unlocks the games and enters your child in the raffles.",lockBtn:"Sign in or create account",sideOut:"Family account",who:"Who is learning?",manage:"Family account",back:"Back to today's mitzvah",down:"Accounts are not available right now. Please try again later.",upT:"Create a family account",upP:"For parents. One account for the family, then add each child.",inT:"Sign in",inP:"Sign in with the parent's email and password.",pname:"Parent's name",email:"Parent's email",pw:"Password (8 characters or more)",consent:"I am the parent or guardian of the children I add.",upBtn:"Create account",inBtn:"Sign in",toIn:"I already have an account",toUp:"Create a new account",priv:"We keep your name, your email and your children's first names so we can save progress and run the raffles. Nothing else.",need:"Please fill in every field. The password needs 8 characters or more.",needOk:"Please confirm you are the parent or guardian.",confirm:"Check your email and click the link to confirm. Then sign in here.",famT:"Your family",noKids:"No children yet. Add your first child below.",kidName:"Child's first name",addKid:"Add child",del1:"Remove",del2:"Tap again. This deletes their progress",goLearn:"Go to today's mitzvah",out:"Sign out"},
- he:{lockT:"היכנסו כדי לשחק",lockKid:"הוסיפו ילד כדי להתחיל",lockP:"הקריאה פתוחה לכולם. חשבון משפחתי בחינם שומר מדבקות ונקודות, פותח את המשחקים ומכניס את הילד להגרלות.",lockBtn:"כניסה או יצירת חשבון",sideOut:"חשבון משפחתי",who:"מי לומד עכשיו?",manage:"חשבון משפחתי",back:"חזרה למצווה של היום",down:"החשבונות אינם זמינים כרגע. נסו שוב מאוחר יותר.",upT:"יצירת חשבון משפחתי",upP:"להורים. חשבון אחד למשפחה, ואז מוסיפים כל ילד.",inT:"כניסה",inP:"היכנסו עם האימייל והסיסמה של ההורה.",pname:"שם ההורה",email:"האימייל של ההורה",pw:"סיסמה (8 תווים או יותר)",consent:"אני ההורה או האפוטרופוס של הילדים שאוסיף.",upBtn:"יצירת חשבון",inBtn:"כניסה",toIn:"כבר יש לי חשבון",toUp:"יצירת חשבון חדש",priv:"אנחנו שומרים את שמכם, האימייל שלכם והשמות הפרטיים של ילדיכם כדי לשמור התקדמות ולערוך הגרלות. שום דבר נוסף.",need:"מלאו את כל השדות. הסיסמה צריכה 8 תווים או יותר.",needOk:"אשרו שאתם ההורה או האפוטרופוס.",confirm:"בדקו את האימייל ולחצו על הקישור לאישור. אחר כך היכנסו כאן.",famT:"המשפחה שלכם",noKids:"עדיין אין ילדים. הוסיפו את הילד הראשון למטה.",kidName:"השם הפרטי של הילד",addKid:"הוספת ילד",del1:"הסרה",del2:"לחצו שוב. הפעולה מוחקת את ההתקדמות",goLearn:"למצווה של היום",out:"יציאה"}};
+ en:{city:"City",region:"State or region",country:"Country",pick:"Choose a country",other:"Other",locT:"Where do you live?",locP:"Your country puts your children on the world map. The map shows country totals only.",locSave:"Save",locOk:"Saved.",needC:"Please choose your country.",lockT:"Sign in to play",lockKid:"Add a child to start",lockP:"Reading is open to everyone. A free family account saves stickers and points, unlocks the games and enters your child in the raffles.",lockBtn:"Sign in or create account",sideOut:"Family account",who:"Who is learning?",manage:"Family account",back:"Back to today's mitzvah",down:"Accounts are not available right now. Please try again later.",upT:"Create a family account",upP:"For parents. One account for the family, then add each child.",inT:"Sign in",inP:"Sign in with the parent's email and password.",pname:"Parent's name",email:"Parent's email",pw:"Password (8 characters or more)",consent:"I am the parent or guardian of the children I add.",upBtn:"Create account",inBtn:"Sign in",toIn:"I already have an account",toUp:"Create a new account",priv:"We keep your name, your email and your children's first names so we can save progress and run the raffles. Nothing else.",need:"Please fill in every field. The password needs 8 characters or more.",needOk:"Please confirm you are the parent or guardian.",confirm:"Check your email and click the link to confirm. Then sign in here.",famT:"Your family",noKids:"No children yet. Add your first child below.",kidName:"Child's first name",addKid:"Add child",del1:"Remove",del2:"Tap again. This deletes their progress",goLearn:"Go to today's mitzvah",out:"Sign out"},
+ he:{city:"עיר",region:"מדינה או אזור",country:"ארץ",pick:"בחרו ארץ",other:"אחר",locT:"איפה אתם גרים?",locP:"הארץ שלכם מוסיפה את הילדים למפת העולם. המפה מציגה רק סיכום לפי ארץ.",locSave:"שמירה",locOk:"נשמר.",needC:"בחרו ארץ.",lockT:"היכנסו כדי לשחק",lockKid:"הוסיפו ילד כדי להתחיל",lockP:"הקריאה פתוחה לכולם. חשבון משפחתי בחינם שומר מדבקות ונקודות, פותח את המשחקים ומכניס את הילד להגרלות.",lockBtn:"כניסה או יצירת חשבון",sideOut:"חשבון משפחתי",who:"מי לומד עכשיו?",manage:"חשבון משפחתי",back:"חזרה למצווה של היום",down:"החשבונות אינם זמינים כרגע. נסו שוב מאוחר יותר.",upT:"יצירת חשבון משפחתי",upP:"להורים. חשבון אחד למשפחה, ואז מוסיפים כל ילד.",inT:"כניסה",inP:"היכנסו עם האימייל והסיסמה של ההורה.",pname:"שם ההורה",email:"האימייל של ההורה",pw:"סיסמה (8 תווים או יותר)",consent:"אני ההורה או האפוטרופוס של הילדים שאוסיף.",upBtn:"יצירת חשבון",inBtn:"כניסה",toIn:"כבר יש לי חשבון",toUp:"יצירת חשבון חדש",priv:"אנחנו שומרים את שמכם, האימייל שלכם והשמות הפרטיים של ילדיכם כדי לשמור התקדמות ולערוך הגרלות. שום דבר נוסף.",need:"מלאו את כל השדות. הסיסמה צריכה 8 תווים או יותר.",needOk:"אשרו שאתם ההורה או האפוטרופוס.",confirm:"בדקו את האימייל ולחצו על הקישור לאישור. אחר כך היכנסו כאן.",famT:"המשפחה שלכם",noKids:"עדיין אין ילדים. הוסיפו את הילד הראשון למטה.",kidName:"השם הפרטי של הילד",addKid:"הוספת ילד",del1:"הסרה",del2:"לחצו שוב. הפעולה מוחקת את ההתקדמות",goLearn:"למצווה של היום",out:"יציאה"}};
 function A(){return AUI[S.lang]}
+function famLoc(){var f=S.fam||{},s=S.acct;s.city=f.city||"";s.region=f.region||"";s.country=f.country||""}
+function selC(){var s=S.acct,a=A(),he=S.lang==="he";return el("label",{for:"f-country"},[a.country,el("select",{id:"f-country",onchange:function(e){s.country=e.target.value}},[el("option",{value:"",text:a.pick})].concat(CTRY.map(function(c){return el("option",{value:c[0],selected:s.country===c[0],text:he?c[1]:c[0]})}),[el("option",{value:"Other",selected:s.country==="Other",text:a.other})]))])}
+function locRow(){var a=A();return el("div",{class:"inline"},[inp("f-city",a.city,"text","city","address-level2"),inp("f-region",a.region,"text","region","address-level1")])}
 function kidNow(){for(var i=0;i<S.kids.length;i++)if(S.kids[i].id===S.kid)return S.kids[i];return null}
 function clearProg(){S.kdone={};S.kquiz={};S.kg={};S.mt=null;S.sc=null}
 function loadProg(){clearProg();var k=kidNow();if(!sb||!k){render();return}
@@ -885,14 +890,14 @@ function loadProg(){clearProg();var k=kidNow();if(!sb||!k){render();return}
     if(S.kid!==k.id)return;clearProg();(r.data||[]).forEach(function(p){var d=p.day;if(p.learned)S.kdone[d]=true;if(p.quiz)S.kquiz[d]=true;if(p.tf){S.kg[d+".tf0"]=true;S.kg[d+".tf1"]=true}if(p.mt)S.kg[d+".mt"]=true;if(p.sc)S.kg[d+".sc"]=true;if(p.wheel)S.kg[d+".wh"]=p.wheel});render()})}
 function pickKid(id){S.kid=id;lsSet("k6.kid",id);loadProg()}
 function loadFamily(){var u=S.user;if(!sb||!u){S.fam=null;S.kids=[];clearProg();render();return}
-  sb.from("families").select("id,parent_name").eq("id",u.id).maybeSingle().then(function(r){
-    if(r.data){S.fam=r.data;return null}
-    var nm=(u.user_metadata&&u.user_metadata.parent_name)||u.email;
-    return sb.from("families").insert({id:u.id,parent_name:String(nm).slice(0,80),email:u.email,lang:S.lang}).select("id,parent_name").single().then(function(q){S.fam=q.data||null;if(q.error)S.acct.msg=q.error.message})
+  sb.from("families").select("id,parent_name,city,region,country").eq("id",u.id).maybeSingle().then(function(r){
+    if(r.data){S.fam=r.data;famLoc();return null}
+    var md=u.user_metadata||{},nm=md.parent_name||u.email;
+    return sb.from("families").insert({id:u.id,parent_name:String(nm).slice(0,80),email:u.email,lang:S.lang,city:md.city||null,region:md.region||null,country:md.country||null}).select("id,parent_name,city,region,country").single().then(function(q){S.fam=q.data||null;famLoc();if(q.error)S.acct.msg=q.error.message})
   }).then(function(){return sb.from("kids").select("id,name").eq("family_id",u.id).order("created_at")}).then(function(r){
-    if(S.user!==u)return;S.kids=(r&&r.data)||[];if(!kidNow())S.kid=S.kids.length?S.kids[0].id:null;if(S.kid)lsSet("k6.kid",S.kid);loadProg()})}
+    if(S.user!==u)return;S.kids=(r&&r.data)||[];if(!kidNow())S.kid=S.kids.length?S.kids[0].id:null;if(S.kid)lsSet("k6.kid",S.kid);loadProg();mapLoad()})}
 function initSB(){if(!window.supabase||!SB_KEY)return;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null;return}
-  sb.auth.onAuthStateChange(function(ev,sess){var u=(sess&&sess.user)||null;if((u&&u.id)===(S.user&&S.user.id))return;S.user=u;setTimeout(loadFamily,0)});render()}
+  sb.auth.onAuthStateChange(function(ev,sess){var u=(sess&&sess.user)||null;if((u&&u.id)===(S.user&&S.user.id))return;S.user=u;setTimeout(loadFamily,0)});mapLoad();render()}
 function resetWeek(){var k=kidNow();clearProg();render();if(sb&&k)sb.from("progress").delete().eq("kid_id",k.id).in("day",KIDS.map(function(x){return x.d})).then(function(){})}
 function lockCard(){var a=A();return el("div",{class:"lockcard"},[el("span",{class:"e","aria-hidden":"true",text:"🔒"}),el("div",null,[el("b",{text:S.user?a.lockKid:a.lockT}),el("p",{text:a.lockP})]),el("a",{class:"cta",href:"#account",text:S.user?a.addKid:a.lockBtn})])}
 function acctSide(){var a=A();if(!sb)return null;
@@ -902,15 +907,16 @@ function inp(id,label,type,key,auto){var s=S.acct;return el("label",{for:id},[la
 function authGo(){var s=S.acct,a=A(),up=s.mode==="up",em=s.email.trim();
   if(!em||s.pw.length<8||(up&&!s.name.trim())){s.msg=a.need;render();return}
   if(up&&!s.ok){s.msg=a.needOk;render();return}
+  if(up&&!s.country){s.msg=a.needC;render();return}
   s.busy=true;s.msg="";render();
-  var p=up?sb.auth.signUp({email:em,password:s.pw,options:{data:{parent_name:s.name.trim()},emailRedirectTo:location.origin+"/"}}):sb.auth.signInWithPassword({email:em,password:s.pw});
+  var p=up?sb.auth.signUp({email:em,password:s.pw,options:{data:{parent_name:s.name.trim(),city:s.city.trim(),region:s.region.trim(),country:s.country},emailRedirectTo:location.origin+"/"}}):sb.auth.signInWithPassword({email:em,password:s.pw});
   p.then(function(r){s.busy=false;if(r.error)s.msg=r.error.message;else if(up&&!(r.data&&r.data.session)){s.msg=a.confirm;s.mode="in";s.pw=""}else{s.pw="";s.msg=""}render()})}
 function viewFamily(){var a=A(),s=S.acct,out=[el("a",{class:"pbtn",href:"#kids",text:a.back})];
   if(!sb){out.push(el("div",{class:"card"},[el("p",{text:a.down})]));return out}
   if(!S.user){var up=s.mode==="up";
     out.push(el("form",{class:"card",onsubmit:function(e){e.preventDefault();authGo()}},[
       el("h2",{text:up?a.upT:a.inT}),el("p",{text:up?a.upP:a.inP}),
-      up?inp("f-name",a.pname,"text","name","name"):null,inp("f-email",a.email,"email","email","email"),inp("f-pw",a.pw,"password","pw",up?"new-password":"current-password"),
+      up?inp("f-name",a.pname,"text","name","name"):null,inp("f-email",a.email,"email","email","email"),inp("f-pw",a.pw,"password","pw",up?"new-password":"current-password"),up?locRow():null,up?selC():null,
       up?el("label",{class:"toggle",for:"f-ok"},[el("input",{id:"f-ok",type:"checkbox",checked:s.ok,onchange:function(e){s.ok=e.target.checked}}),a.consent]):null,
       el("button",{type:"submit",class:"primary",disabled:s.busy,text:up?a.upBtn:a.inBtn}),
       s.msg?el("p",{class:"note",role:"status",text:s.msg}):null,
@@ -925,6 +931,8 @@ function viewFamily(){var a=A(),s=S.acct,out=[el("a",{class:"pbtn",href:"#kids",
       inp("f-kid",a.kidName,"text","kid","off"),el("button",{type:"submit",class:"primary",text:a.addKid})]),
     s.msg?el("p",{class:"note",role:"status",text:s.msg}):null,
     S.kids.length?el("a",{class:"cta",href:"#kids",text:a.goLearn}):null,
+    el("form",{class:"locform",onsubmit:function(e){e.preventDefault();s.msg="";sb.from("families").update({city:s.city.trim()||null,region:s.region.trim()||null,country:s.country||null}).eq("id",S.user.id).then(function(r){s.msg=r.error?r.error.message:a.locOk;loadFamily()})}},[
+      el("b",{text:a.locT}),el("p",{class:"note",text:a.locP}),locRow(),selC(),el("button",{type:"submit",class:"primary",text:a.locSave})]),
     el("button",{type:"button",class:"ghost",text:a.out,onclick:function(){sb.auth.signOut().then(function(){})}})]));
   return out}
 function saveKids(){var k=kidNow();if(!sb||!k)return;var d=KIDS[S.kday].d,g=S.kg;
@@ -984,7 +992,6 @@ function viewKids(){
     return el("a",{class:"ghost",target:"_blank",rel:"noopener",href:"https://www.sefaria.org/Sefer_HaMitzvot%2C_"+(m[0]==="P"?"Positive":"Negative")+"_Commandments."+m[1]+"?lang=he",text:(m[0]==="P"?K.pos:K.neg)+m[1]})})),el("div",{class:"note",text:K.srcNote})]));
   out.push(el("p",{class:"parents"},[K.parents+c.num+" ("+c.src+"). ",S.cloud?el("a",{href:"#reminders",text:K.remind}):null]));
   if(!locked)out.push(el("button",{type:"button",class:"ghost",text:S.lang==="he"?(S.rst?"לחצו שוב כדי למחוק":"להתחיל מחדש: מחיקת ההתקדמות של השבוע לילד הזה"):(S.rst?"Tap again to clear it":"Start over: clear this week's progress for this child"),onclick:function(){if(!S.rst){S.rst=true;render();return}S.rst=false;S.term=null;resetWeek();window.scrollTo({top:0})}}));
-  out.push(el("p",{class:"draft",text:K.draft+" "+K.later}));
   return out}
 
 /* ---------- world map (sample numbers until the site is public) ---------- */
@@ -999,19 +1006,20 @@ var LAND=[
  "175,35 178,32 180,37 176,39",
  "318,53 322,47 324,52 320,56"
 ];
-var WORLD=[["United States","ארצות הברית",20,82,51],["Israel","ישראל",10,215,58.5],["Russia","רוסיה",5,218,34],["Canada","קנדה",4,78,31],["England","אנגליה",3,180,38],["Australia","אוסטרליה",3,314,115],["Brazil","ברזיל",2,134,112],["South Africa","דרום אפריקה",2,208,116],["Argentina","ארגנטינה",2,120,127]];
+var CTRY=[["United States","ארצות הברית",-98,39],["Israel","ישראל",35,31.5],["Canada","קנדה",-100,56],["United Kingdom","בריטניה",-1,52.5],["Australia","אוסטרליה",134,-25],["France","צרפת",2.5,47],["Belgium","בלגיה",4.5,50.5],["Netherlands","הולנד",5.5,52],["Germany","גרמניה",10,51],["Switzerland","שווייץ",8,47],["Austria","אוסטריה",14,47.5],["Italy","איטליה",12.5,42.5],["Spain","ספרד",-3.5,40],["Sweden","שוודיה",16,60],["Poland","פולין",19,52],["Hungary","הונגריה",19,47],["Czech Republic","צ'כיה",15,50],["Ukraine","אוקראינה",31,49],["Russia","רוסיה",38,56],["Morocco","מרוקו",-6,32],["South Africa","דרום אפריקה",28,-26],["Mexico","מקסיקו",-102,23],["Panama","פנמה",-80,9],["Colombia","קולומביה",-74,4],["Brazil","ברזיל",-46,-22],["Argentina","ארגנטינה",-60,-37],["Chile","צ'ילה",-71,-33],["India","הודו",78,21],["Thailand","תאילנד",101,15],["Singapore","סינגפור",104,1],["China","סין",105,35],["Japan","יפן",138,36],["New Zealand","ניו זילנד",174,-41]];
+function mapLoad(){if(!sb)return;sb.rpc("kid_map").then(function(r){S.map=(r&&r.data)||[];render()})}
 function worldCard(){
-  var he=S.lang==="he",tot=0,m='<g class="land">'+LAND.map(function(p){return '<polygon points="'+p+'"/>'}).join("")+'</g>';
-  WORLD.forEach(function(w){tot+=w[2];var r=Math.max(6.5,Math.sqrt(w[2])*2.5);
-    m+='<circle class="dot" cx="'+w[3]+'" cy="'+w[4]+'" r="'+r+'"/><text x="'+w[3]+'" y="'+(w[4]+3.2)+'">'+w[2]+'</text>'});
+  var he=S.lang==="he",rows=(S.map||[]).filter(function(r){return Number(r.kids)>0}).sort(function(x,y){return y.kids-x.kids}),tot=0;if(!rows.length)return null;
+  var m='<g class="land">'+LAND.map(function(p){return '<polygon points="'+p+'"/>'}).join("")+'</g>';
+  rows.forEach(function(r){var n=Number(r.kids),c=null;tot+=n;CTRY.forEach(function(x){if(x[0]===r.country)c=x});r.c=c;if(!c)return;
+    var x=c[2]+180,y=90-c[3],rad=Math.max(6.5,Math.sqrt(n)*2.5);
+    m+='<circle class="dot" cx="'+x+'" cy="'+y+'" r="'+rad+'"/><text x="'+x+'" y="'+(y+3.2)+'">'+n+'</text>'});
   var map=svg(m,"0 0 360 150");map.setAttribute("class","wmap");
   return el("div",{class:"world"},[
     el("h2",{text:he?"ילדים לומדים בכל העולם":"Kids learning around the world"}),
-    el("div",{class:"count",text:he?tot+" ילדים ב "+WORLD.length+" מדינות":tot+" kids in "+WORLD.length+" countries"}),
+    el("div",{class:"count",text:he?(tot===1?"ילד אחד":tot+" ילדים")+" "+(rows.length===1?"במדינה אחת":"ב "+rows.length+" מדינות"):tot+(tot===1?" kid in ":" kids in ")+rows.length+(rows.length===1?" country":" countries")}),
     map,
-    el("div",{class:"places"},WORLD.map(function(w){return el("span",null,[(he?w[1]:w[0])+" ",el("b",{text:String(w[2])})])})),
-    el("p",{class:"note",text:he?"מספרים לדוגמה. המפה האמיתית תופעל כשהאתר יעלה לאוויר.":"Sample numbers. The real map turns on when the site goes public."})])}
-
+    el("div",{class:"places"},rows.map(function(r){return el("span",null,[(r.c?(he?r.c[1]:r.c[0]):(he?"אחר":"Other"))+" ",el("b",{text:String(r.kids)})])}))])}
 function render(){
   var T=UI[S.lang],app=document.getElementById("app");
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="he"?"rtl":"ltr";
