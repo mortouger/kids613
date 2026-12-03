@@ -1063,7 +1063,7 @@ function addLessons(a){var have={},n=0;ALLK.forEach(function(x){have[x.d]=1});
     if(!x.he)x.he=x.en;if(!x.X.he)x.X.he=x.X.en;if(!x.F.he)x.F.he=x.F.en;if(!x.Q.he)x.Q.he=x.Q.en;if(!x.C.he)x.C.he=x.C.en;x.T.forEach(function(t){if(!t[2])t[2]=t[1]});
     if(x.K)DSTK[x.n]=x.K;EXP[x.n]=x.X;FULL[x.n]=x.F;QUIZ[x.n]=x.Q;TF[x.n]=x.T;SCR[x.n]=x.C;SRC[x.n]=x.R;ALLK.push({d:x.d,n:x.n,en:x.en,he:x.he});n++});
   if(!n)return;ALLK.sort(function(p,q){return p.d<q.d?-1:1});setWeek();if(kidNow())loadProg();else render()}
-function loadLessons(){if(!sb)return;sb.from("lessons").select("data").eq("live",true).then(function(r){if(r.data)addLessons(r.data.map(function(x){return x.data}))})}
+function loadLessons(){fetch("lessons.json?d="+TODAY).then(function(r){return r.ok?r.json():[]}).then(function(a){if(a&&a.length)addLessons(a)}).catch(function(){});if(!sb)return;sb.from("lessons").select("data").eq("live",true).then(function(r){if(r.data)addLessons(r.data.map(function(x){return x.data}))})}
 function loadAdmin(){if(!sb||!S.isAdmin)return;sb.from("families").select("parent_name,email,phone,city,region,country,lang,created_at,kids(name)").order("created_at",{ascending:false}).then(function(r){S.adm={rows:r.data||[],err:r.error?r.error.message:""};render()})}
 function viewAdmin(){var out=[el("a",{class:"pbtn",href:"#kids",text:"Back to the lesson"}),el("h2",{class:"sec",text:"Admin: families"})];
   if(!S.user){out.push(el("p",{text:"Sign in with the admin account first."}));return out}
