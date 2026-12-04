@@ -332,6 +332,7 @@ input[type=password]{border:1px solid var(--line);background:var(--bg);border-ra
 .locform{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:12px}
 .locform b{font:700 16px/24px var(--font)}
 </style>
+<script data-goatcounter="https://kids613.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -911,6 +912,7 @@ function A(){return AUI[S.lang]}
 function famLoc(){var f=S.fam||{},s=S.acct;s.city=f.city||"";s.region=f.region||"";s.country=f.country||""}
 function selC(){var s=S.acct,a=A(),he=S.lang==="he";return el("label",{for:"f-country"},[a.country,el("select",{id:"f-country",onchange:function(e){s.country=e.target.value}},[el("option",{value:"",text:a.pick})].concat(CTRY.map(function(c){return el("option",{value:c[0],selected:s.country===c[0],text:he?c[1]:c[0]})}),[el("option",{value:"Other",selected:s.country==="Other",text:a.other})]))])}
 function locRow(){var a=A();return el("div",{class:"inline"},[inp("f-city",a.city,"text","city","address-level2"),inp("f-region",a.region,"text","region","address-level1")])}
+var MNAME=(function(){var a=["Judging money claims by Torah law","לדון בענייני ממון לפי התורה"],b=["The Torah's order of inheritance","סדר הירושה של התורה"];return{305:a,306:a,307:a,308:a,309:b,310:b,311:b,312:b}})();
 function ruleBlk(X,K,L){var he=L==="he",c=[];
   function sp(){return[el("p",{text:he?"לומדים את המצווה הזאת "+X.span[1]+" ימים. היום יום "+X.span[0]+". היום נתמקד בחלק אחד שלה:":"We learn this mitzvah for "+X.span[1]+" days. Today is day "+X.span[0]+". Today we focus on one part of it:"}),el("p",null,[el("b",{text:X.focus.charAt(0).toUpperCase()+X.focus.slice(1)})])]}
   if(X.all){c.push(el("h3",{text:he?"המצוות של היום":"Today's mitzvos"}));var sm=X.span?X.all[X.all.length-1][0]:null;
@@ -995,7 +997,7 @@ function viewKids(){
   var K=KUI[S.lang],L=S.lang,day=KIDS[S.kday],c=day[L],X=EXP[day.n][L],d=day.d,g=S.kg,got=!!S.kdone[d],st=kidStats(),fx=S.fx||{},out=[],seen={},rv="",ti=-1,locked=!kidNow();S.fx=null;
   KIDS.forEach(function(x,i){if(x.d===TODAY)ti=i});
   function blk(k,e,title,paras){return el("div",{class:"blk "+k},[el("span",{class:"e","aria-hidden":"true",text:e}),el("div",{class:"c"},[el("h3",{text:title})].concat(paras.map(function(t){return el("p",null,hl(t,X.words,seen))})))])}
-  out.push(el("section",{class:"hero"},[el("div",null,[el("span",{class:"eye",text:K.heroEye}),el("h1",null,[d===TODAY?K.heroA:K.whenDay+day.n,el("span",{text:c.title})]),el("p",{text:K.heroSub})]),
+  out.push(el("section",{class:"hero"},[el("div",null,[el("span",{class:"eye",text:K.heroEye}),el("h1",null,[d===TODAY?K.heroA:K.whenDay+day.n,el("span",{text:MNAME[day.n]?MNAME[day.n][L==="he"?1:0]:c.title})]),MNAME[day.n]?el("p",null,[el("b",{text:(L==="he"?"היום נתמקד ב: ":"Today we focus on: ")+c.title})]):null,el("p",{text:K.heroSub})]),
     el("img",{src:"logo.jpg",width:"960",height:"640",alt:"Kids613.com"})]));
   out.push(el("div",{class:"stats mob"},chips(st,K)));
   var bar=[el("div",{class:"row1"},[el("div",{class:"d"},[new Date(d+"T12:00:00").toLocaleDateString(L==="he"?"he-IL":"en-US",{weekday:"long",month:"long",day:"numeric"}),el("small",{text:K.whenDay+day.n})]),el("span",{class:"hd",text:c.date}),
@@ -1046,18 +1048,24 @@ var LAND=[
 ];
 var CTRY=[["United States","ארצות הברית",-98,39],["Israel","ישראל",35,31.5],["Canada","קנדה",-100,56],["United Kingdom","בריטניה",-1,52.5],["Australia","אוסטרליה",134,-25],["France","צרפת",2.5,47],["Belgium","בלגיה",4.5,50.5],["Netherlands","הולנד",5.5,52],["Germany","גרמניה",10,51],["Switzerland","שווייץ",8,47],["Austria","אוסטריה",14,47.5],["Italy","איטליה",12.5,42.5],["Spain","ספרד",-3.5,40],["Sweden","שוודיה",16,60],["Poland","פולין",19,52],["Hungary","הונגריה",19,47],["Czech Republic","צ'כיה",15,50],["Ukraine","אוקראינה",31,49],["Russia","רוסיה",38,56],["Morocco","מרוקו",-6,32],["South Africa","דרום אפריקה",28,-26],["Mexico","מקסיקו",-102,23],["Panama","פנמה",-80,9],["Colombia","קולומביה",-74,4],["Brazil","ברזיל",-46,-22],["Argentina","ארגנטינה",-60,-37],["Chile","צ'ילה",-71,-33],["India","הודו",78,21],["Thailand","תאילנד",101,15],["Singapore","סינגפור",104,1],["China","סין",105,35],["Japan","יפן",138,36],["New Zealand","ניו זילנד",174,-41]];
 function mapLoad(){if(!sb)return;sb.rpc("kid_map").then(function(r){S.map=(r&&r.data)||[];render()})}
+var USST="AL,Alabama,-86.8,32.8;AK,Alaska,-152,64;AZ,Arizona,-111.7,34.2;AR,Arkansas,-92.4,34.9;CA,California,-119.5,37.2;CO,Colorado,-105.5,39;CT,Connecticut,-72.7,41.6;DE,Delaware,-75.5,39;FL,Florida,-81.7,28.1;GA,Georgia,-83.4,32.7;HI,Hawaii,-157,20.5;ID,Idaho,-114.5,44.2;IL,Illinois,-89.2,40;IN,Indiana,-86.3,39.9;IA,Iowa,-93.5,42;KS,Kansas,-98.4,38.5;KY,Kentucky,-85.3,37.5;LA,Louisiana,-92,31;ME,Maine,-69.2,45.3;MD,Maryland,-76.8,39;MA,Massachusetts,-71.8,42.3;MI,Michigan,-85,44.3;MN,Minnesota,-94.3,46.3;MS,Mississippi,-89.7,32.7;MO,Missouri,-92.5,38.4;MT,Montana,-109.6,47;NE,Nebraska,-99.8,41.5;NV,Nevada,-116.6,39.3;NH,New Hampshire,-71.6,43.7;NJ,New Jersey,-74.5,40.2;NM,New Mexico,-106,34.4;NY,New York,-75.5,42.9;NC,North Carolina,-79.4,35.5;ND,North Dakota,-100.5,47.5;OH,Ohio,-82.8,40.3;OK,Oklahoma,-97.5,35.6;OR,Oregon,-120.5,44;PA,Pennsylvania,-77.8,40.9;RI,Rhode Island,-71.5,41.7;SC,South Carolina,-80.9,33.9;SD,South Dakota,-100.2,44.4;TN,Tennessee,-86.3,35.8;TX,Texas,-99.3,31.5;UT,Utah,-111.7,39.3;VT,Vermont,-72.7,44;VA,Virginia,-78.8,37.5;WA,Washington,-120.5,47.4;WV,West Virginia,-80.6,38.6;WI,Wisconsin,-89.8,44.6;WY,Wyoming,-107.5,43;DC,Washington DC,-77,38.9".split(";").map(function(x){return x.split(",")});
+function usState(t){var k=String(t||"").toUpperCase().replace(/[^A-Z]/g,"");if(!k)return null;for(var i=0;i<USST.length;i++){if(USST[i][0]===k||USST[i][1].toUpperCase().replace(/[^A-Z]/g,"")===k)return USST[i]}return null}
 function worldCard(){
-  var he=S.lang==="he",rows=(S.map||[]).filter(function(r){return Number(r.kids)>0}).sort(function(x,y){return y.kids-x.kids}),tot=0;if(!rows.length)return null;
+  var he=S.lang==="he",src=(S.map||[]).filter(function(r){return Number(r.kids)>0}),tot=0,by={},ctr={};if(!src.length)return null;
+  src.forEach(function(r){var n=Number(r.kids),c=null,st=r.country==="United States"?usState(r.region):null;tot+=n;
+    CTRY.forEach(function(x){if(x[0]===r.country)c=x});var cn=c?(he?c[1]:c[0]):(he?"אחר":"Other");ctr[cn]=(ctr[cn]||0)+n;
+    var key=st?"US-"+st[0]:(c?c[0]:"?"),o=by[key]||(by[key]={n:0,name:st?st[1]:(c?(he?c[1]:c[0]):(he?"אחר":"Other")),lon:st?+st[2]:(c?c[2]:null),lat:st?+st[3]:(c?c[3]:null),small:!!st});o.n+=n});
+  var rows=Object.keys(by).map(function(k){return by[k]}).sort(function(x,y){return y.n-x.n}),nc=Object.keys(ctr).length;
   var m='<g class="land">'+LAND.map(function(p){return '<polygon points="'+p+'"/>'}).join("")+'</g>';
-  rows.forEach(function(r){var n=Number(r.kids),c=null;tot+=n;CTRY.forEach(function(x){if(x[0]===r.country)c=x});r.c=c;if(!c)return;
-    var x=c[2]+180,y=90-c[3],rad=Math.max(6.5,Math.sqrt(n)*2.5);
-    m+='<circle class="dot" cx="'+x+'" cy="'+y+'" r="'+rad+'"/><text x="'+x+'" y="'+(y+3.2)+'">'+n+'</text>'});
+  rows.slice().sort(function(x,y){return y.n-x.n}).forEach(function(r){if(r.lon==null)return;
+    var x=r.lon+180,y=90-r.lat,rad=r.small?Math.max(3.6,Math.sqrt(r.n)*1.8):Math.max(6.5,Math.sqrt(r.n)*2.5);
+    m+='<circle class="dot" cx="'+x+'" cy="'+y+'" r="'+rad+'"/><text x="'+x+'" y="'+(y+(r.small?2:3.2))+'"'+(r.small?' style="font-size:5.5px"':'')+'>'+r.n+'</text>'});
   var map=svg(m,"0 0 360 150");map.setAttribute("class","wmap");
   return el("div",{class:"world"},[
     el("h2",{text:he?"ילדים לומדים בכל העולם":"Kids learning around the world"}),
-    el("div",{class:"count",text:he?(tot===1?"ילד אחד":tot+" ילדים")+" "+(rows.length===1?"במדינה אחת":"ב "+rows.length+" מדינות"):tot+(tot===1?" kid in ":" kids in ")+rows.length+(rows.length===1?" country":" countries")}),
+    el("div",{class:"count",text:he?(tot===1?"ילד אחד":tot+" ילדים")+" "+(nc===1?"במדינה אחת":"ב "+nc+" מדינות"):tot+(tot===1?" kid in ":" kids in ")+nc+(nc===1?" country":" countries")}),
     map,
-    el("div",{class:"places"},rows.map(function(r){return el("span",null,[(r.c?(he?r.c[1]:r.c[0]):(he?"אחר":"Other"))+" ",el("b",{text:String(r.kids)})])}))])}
+    el("div",{class:"places"},Object.keys(ctr).sort(function(x,y){return ctr[y]-ctr[x]}).map(function(k){return el("span",null,[k+" ",el("b",{text:String(ctr[k])})])}))])}
 function addLessons(a){var have={},n=0;ALLK.forEach(function(x){have[x.d]=1});
   a.forEach(function(x){if(!x||!x.d||have[x.d]||!x.en||!x.X||!x.X.en)return;
     if(!x.he)x.he=x.en;if(!x.X.he)x.X.he=x.X.en;if(!x.F.he)x.F.he=x.F.en;if(!x.Q.he)x.Q.he=x.Q.en;if(!x.C.he)x.C.he=x.C.en;x.T.forEach(function(t){if(!t[2])t[2]=t[1]});
@@ -1084,8 +1092,8 @@ function viewAdmin(){var out=[el("a",{class:"pbtn",href:"#kids",text:"Back to th
   return out}
 function viewPrivacy(){var P=[["Who we are","Kids613 is a free site. Its goal is to make it easier for children to learn the daily Sefer HaMitzvos, in accordance with the Rebbe's hora'ah. You can reach us at hello@kids613.com."],
   ["What we collect","When a parent creates a family account we ask for the parent's name, email address, a password, and the family's city, state and country. A parent may add each child's first name or nickname. As a child uses the site we save which lessons and games that child finished and the points earned. We also save the language you chose."],
-  ["What we do not collect","We do not ask for a child's email, last name, birthday, photo or address. Children do not create accounts. The site has no advertising and no advertising or analytics trackers."],
-  ["How we use it","We use this information to run your family account, to show each child's progress, and to send account emails such as the email confirmation and password reset. The map on the site shows only how many children are learning in each country. It never shows names or cities."],
+  ["What we do not collect","We do not ask for a child's email, last name, birthday, photo or address. Children do not create accounts. The site has no advertising. We use an independent service to count visits. It uses no cookies and does not identify visitors."],
+  ["How we use it","We use this information to run your family account, to show each child's progress, and to send account emails such as the email confirmation and password reset. The map on the site shows only how many children are learning in each country, with dots placed by region. It never shows names or cities."],
   ["Who else handles it","We do not sell or rent your information, and we do not share it for advertising. It is stored with the companies that run the site for us: Supabase (accounts and database), Resend (account emails) and GitHub (the web pages). Page fonts are loaded from Google Fonts. We may disclose information if the law requires it."],
   ["Parents and children","A parent or guardian creates the account and enters the children's names, and by doing so agrees to this policy for those children. A parent can see and remove a child's name and progress at any time in Family account. To delete the whole account and everything saved with it, email hello@kids613.com from the account's email address and we will delete it."],
   ["Keeping it safe","Passwords are stored in scrambled form and we cannot read them. Each family can see only its own account. No system is perfectly secure, so please use a password you do not use elsewhere."],
