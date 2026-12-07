@@ -820,7 +820,7 @@ function gamesDone(d){var g=S.kg;return !!(S.kquiz[d]&&g[d+".tf0"]&&g[d+".tf1"]&
 function dayBase(d){var g=S.kg,p=0;if(S.kdone[d])p+=PT.learn;if(S.kquiz[d])p+=PT.quiz;if(g[d+".tf0"]&&g[d+".tf1"])p+=PT.tf;if(g[d+".mt"])p+=PT.mt;if(g[d+".sc"])p+=PT.sc;return p}
 function kidStats(){var n=0,ti=-1,st=0,pts=0,perfect=false;
   KIDS.forEach(function(x,i){if(S.kdone[x.d])n++;if(x.d===TODAY)ti=i});ALLK.forEach(function(x){var b=dayBase(x.d);if(b===DAYMAX)perfect=true;pts+=b+(S.kg[x.d+".wh"]||0)});
-  var i=ti<0?KIDS.length-1:ti;if(!S.kdone[KIDS[i].d])i--;for(;i>=0&&S.kdone[KIDS[i].d];i--)st++;
+  var i=-1;for(var q=0;q<ALLK.length;q++)if(ALLK[q].d<=TODAY)i=q;if(i>=0&&!S.kdone[ALLK[i].d])i--;for(;i>=0&&S.kdone[ALLK[i].d];i--)st++;
   var lv=0;for(var j=0;j<LV.length;j++)if(pts>=LV[j][0])lv=j;
   return{n:n,pts:pts,streak:st,lv:lv,perfect:perfect}}
 function shuffled(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);
