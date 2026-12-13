@@ -792,6 +792,7 @@ var SRC={298:[["P",199],["N",240]],299:[["N",241],["N",242]],300:[["N",235]],301
 /* ---------- points, levels, games ---------- */
 var PT={learn:20,quiz:10,tf:10,mt:15,sc:10},DAYMAX=65,WHEEL=[5,10,15,20,25];
 var LV=[[0,"Beginner","מתחיל"],[60,"Learner","לומד"],[150,"Explorer","חוקר"],[270,"Mitzvah Collector","אספן מצוות"],[420,"Mitzvah Hero","גיבור מצוות"],[600,"Mitzvah Champion","אלוף המצוות"]];
+for(var lq=1;lq<=14;lq++)LV.push([600+lq*1650,lq===14?"All 14 Sefarim":lq===1?"1 Sefer":lq+" Sefarim",lq===14?"כל 14 הספרים":lq===1?"ספר אחד":lq+" ספרים"]);
 var TF={
  298:[[true,"The lender brings the blanket back every night.","המלווה מחזיר את השמיכה בכל לילה."],[false,"The lender may keep the blanket even when the borrower is cold.","מותר למלווה להשאיר אצלו את השמיכה גם כשללווה קר."]],
  299:[[false,"You may take a person's millstones as a pledge.","מותר לקחת ריחיים כמשכון."],[true,"We don't take a pledge from a widow.","מאלמנה לא לוקחים משכון."]],
