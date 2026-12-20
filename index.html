@@ -219,6 +219,7 @@ tr:last-child td{border-bottom:0}
 .side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .main{display:flex;flex-direction:column;gap:16px;min-width:0}
 .mark{font:700 34px/36px var(--font);direction:ltr}
+a.mark{display:block;color:inherit;text-decoration:none;cursor:pointer}
 .mark b{color:var(--gold)}
 .mark i{font-style:normal;font-size:18px;color:var(--sky)}
 .mark small{display:block;margin-top:4px;font:500 12px/16px var(--font);color:var(--muted)}
@@ -948,7 +949,7 @@ function loadFamily(){var u=S.user;if(!sb||!u){S.isAdmin=false;S.fam=null;S.kids
     var md=u.user_metadata||{},nm=md.parent_name||u.email;
     return sb.from("families").insert({id:u.id,parent_name:String(nm).slice(0,80),email:u.email,lang:S.lang,city:md.city||null,region:md.region||null,country:md.country||null}).select("id,parent_name,city,region,country").single().then(function(q){S.fam=q.data||null;famLoc();if(q.error)S.acct.msg=q.error.message})
   }).then(function(){return sb.from("kids").select("id,name").eq("family_id",u.id).order("created_at")}).then(function(r){
-    if(S.user!==u)return;S.kids=(r&&r.data)||[];if(!kidNow())S.kid=S.kids.length?S.kids[0].id:null;if(S.kid)lsSet("k6.kid",S.kid);loadProg();mapLoad()})}
+    if(S.user!==u)return;S.kids=(r&&r.data)||[];if(!kidNow())S.kid=S.kids.length?S.kids[0].id:null;if(S.kid)lsSet("k6.kid",S.kid);loadProg();mapLoad();if(S.goHome){S.goHome=false;if(S.kids.length&&S.view==="account")goHome()}})}
 function initSB(){if(!window.supabase||!SB_KEY)return;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null;return}
   sb.auth.onAuthStateChange(function(ev,sess){var u=(sess&&sess.user)||null;if((u&&u.id)===(S.user&&S.user.id))return;S.user=u;setTimeout(loadFamily,0)});mapLoad();render()}
 function resetWeek(){var k=kidNow();clearProg();render();if(sb&&k)sb.from("progress").delete().eq("kid_id",k.id).in("day",KIDS.map(function(x){return x.d})).then(function(){})}
@@ -963,7 +964,7 @@ function authGo(){var s=S.acct,a=A(),up=s.mode==="up",em=s.email.trim();
   if(up&&!s.country){s.msg=a.needC;render();return}
   s.busy=true;s.msg="";render();
   var p=up?sb.auth.signUp({email:em,password:s.pw,options:{data:{parent_name:s.name.trim(),city:s.city.trim(),region:s.region.trim(),country:s.country},emailRedirectTo:location.origin+"/"}}):sb.auth.signInWithPassword({email:em,password:s.pw});
-  p.then(function(r){s.busy=false;if(r.error)s.msg=r.error.message;else if(up&&!(r.data&&r.data.session)){s.msg=a.confirm;s.mode="in";s.pw=""}else{s.pw="";s.msg=""}render()})}
+  p.then(function(r){s.busy=false;if(r.error)s.msg=r.error.message;else if(up&&!(r.data&&r.data.session)){s.msg=a.confirm;s.mode="in";s.pw=""}else{s.pw="";s.msg="";S.goHome=true}render()})}
 function viewFamily(){var a=A(),s=S.acct,out=[el("a",{class:"pbtn",href:"#kids",text:a.back})];
   if(!sb){out.push(el("div",{class:"card"},[el("p",{text:a.down})]));return out}
   if(!S.user){var up=s.mode==="up";
@@ -980,7 +981,7 @@ function viewFamily(){var a=A(),s=S.acct,out=[el("a",{class:"pbtn",href:"#kids",
     el("div",{class:"kidlist"},S.kids.map(function(k){return el("div",{class:"kidline"},[el("b",{text:k.name}),
       el("button",{type:"button",class:"ghost",text:s.del===k.id?a.del2:a.del1,onclick:function(){if(s.del!==k.id){s.del=k.id;render();return}s.del=null;sb.from("kids").delete().eq("id",k.id).then(function(){loadFamily()})}})])})),
     S.kids.length?null:el("p",{class:"note",text:a.noKids}),
-    el("form",{class:"inline",onsubmit:function(e){e.preventDefault();var n=s.kid.trim();if(!n)return;s.kid="";s.msg="";sb.from("kids").insert({family_id:S.user.id,name:n.slice(0,40)}).then(function(r){if(r.error)s.msg=r.error.message;loadFamily()})}},[
+    el("form",{class:"inline",onsubmit:function(e){e.preventDefault();var n=s.kid.trim();if(!n)return;s.kid="";s.msg="";var first=!S.kids.length;sb.from("kids").insert({family_id:S.user.id,name:n.slice(0,40)}).then(function(r){if(r.error)s.msg=r.error.message;else if(first)S.goHome=true;loadFamily()})}},[
       inp("f-kid",a.kidName,"text","kid","off"),el("button",{type:"submit",class:"primary",text:a.addKid})]),
     s.msg?el("p",{class:"note",role:"status",text:s.msg}):null,
     S.kids.length?el("a",{class:"cta",href:"#kids",text:a.goLearn}):null,
@@ -1124,7 +1125,7 @@ function render(){
   var K2=KUI[S.lang];
   function nb(id,e,label){return el("button",{type:"button",onclick:function(){var n=document.getElementById(id);if(n)n.scrollIntoView({behavior:"smooth",block:"start"})}},[el("span",{"aria-hidden":"true",text:e}),label])}
   var side=el("aside",{class:"side"},[
-    el("div",{class:"mark"},["Kids",el("b",{text:"613"}),el("i",{text:".com"}),el("small",{text:T.tag})]),
+    el("a",{class:"mark",href:"#kids","aria-label":"Kids613",onclick:function(e){e.preventDefault();goHome()}},["Kids",el("b",{text:"613"}),el("i",{text:".com"}),el("small",{text:T.tag})]),
     el("div",{class:"lang",role:"group","aria-label":"Language"},[langBtn("en","EN"),langBtn("he","עב"),langBtn("yi","אידיש")]),
     acctSide(),
     showRem?el("nav",{"aria-label":"Sections"},[tab("kids",K2.tab),tab("reminders",T.account),showMembers?tab("members",T.members):null]):null,
@@ -1135,6 +1136,8 @@ function render(){
   if(S.term&&S.view==="kids")parts.push(el("div",{class:"termpop",role:"status"},[el("div",null,[el("b",{text:S.term[0]}),el("span",{text:S.term[1]})]),el("button",{type:"button",text:K2.ok,onclick:function(){S.term=null;render()}})]));
   app.replaceChildren.apply(app,parts);
 }
+function goHome(){var ti=-1;KIDS.forEach(function(x,i){if(x.d===TODAY)ti=i});if(ti>=0)S.kday=ti;S.kfull=false;S.term=null;
+  if(location.hash&&location.hash!=="#kids")location.hash="#kids";else route();try{window.scrollTo(0,0)}catch(e){}}
 function route(){var h=(location.hash||"").replace("#","");S.view=h==="account"?"account":h==="privacy"?"privacy":h==="admin"?"admin":(S.cloud&&(h==="reminders"||h==="members"))?h:"kids";S.msg="";if(S.view==="members"&&S.isOwner)loadMembers();if(S.view==="admin")loadAdmin();render()}
 window.addEventListener("hashchange",route);
 clearProg();route();initCloud();initSB();loadLessons();
