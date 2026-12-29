@@ -1012,7 +1012,7 @@ function viewKids(){
   var K=KUI[S.lang],L=S.lang,day=KIDS[S.kday],c=day[L],X=EXP[day.n][L],d=day.d,g=S.kg,got=!!S.kdone[d],st=kidStats(),fx=S.fx||{},out=[],seen={},rv="",ti=-1,locked=!kidNow();S.fx=null;
   KIDS.forEach(function(x,i){if(x.d===TODAY)ti=i});
   function blk(k,e,title,paras){return el("div",{class:"blk "+k},[el("span",{class:"e","aria-hidden":"true",text:e}),el("div",{class:"c"},[el("h3",{text:title})].concat(paras.map(function(t){return el("p",null,hl(t,X.words,seen))})))])}
-  out.push(el("section",{class:"hero"},[el("div",null,[el("span",{class:"eye",text:K.heroEye}),el("h1",null,[d===TODAY?K.heroA:K.whenDay+day.n,el("span",{text:MNAME[day.n]?MNAME[day.n][L==="he"?1:0]:c.title})]),MNAME[day.n]?el("p",null,[el("b",{text:(L==="he"?"היום נתמקד ב: ":"Today we focus on: ")+c.title})]):null,el("p",{text:K.heroSub})]),
+  out.push(el("section",{class:"hero"},[el("div",null,[el("span",{class:"eye",text:K.heroEye}),el("h1",null,[d===TODAY?K.heroA:K.whenDay+day.n,el("span",{text:mnm(day,c,L)||c.title})]),mnm(day,c,L)?el("p",null,[el("b",{text:(L==="he"?"היום נתמקד ב: ":L==="yi"?"היינט קוקן מיר אויף: ":"Today we focus on: ")+c.title})]):null,el("p",{text:K.heroSub})]),
     el("img",{src:"logo.jpg",width:"960",height:"640",alt:"Kids613.com"})]));
   out.push(el("div",{class:"stats mob"},chips(st,K)));
   var bar=[el("div",{class:"row1"},[el("div",{class:"d"},[dstr(d,L),el("small",{text:K.whenDay+day.n})]),el("span",{class:"hd",text:c.date}),
@@ -1081,6 +1081,7 @@ function worldCard(){
     el("div",{class:"count",text:S.lang==="yi"?(tot===1?"איין קינד":tot+" קינדער")+" אין "+(nc===1?"איין לאנד":nc+" לענדער"):he?(tot===1?"ילד אחד":tot+" ילדים")+" "+(nc===1?"במדינה אחת":"ב "+nc+" מדינות"):tot+(tot===1?" kid in ":" kids in ")+nc+(nc===1?" country":" countries")}),
     map,
     el("div",{class:"places"},Object.keys(ctr).sort(function(x,y){return ctr[y]-ctr[x]}).map(function(k){return el("span",null,[k+" ",el("b",{text:String(ctr[k])})])}))])}
+function mnm(day,c,L){return c.mn||(MNAME[day.n]&&MNAME[day.n][L==="he"?1:0])||""}
 function addLessons(a){var have={},n=0;ALLK.forEach(function(x){have[x.d]=1});
   a.forEach(function(x){if(!x||!x.d||have[x.d]||!x.en||!x.X||!x.X.en)return;
     if(!x.he)x.he=x.en;if(!x.X.he)x.X.he=x.X.en;if(!x.F.he)x.F.he=x.F.en;if(!x.Q.he)x.Q.he=x.Q.en;if(!x.C.he)x.C.he=x.C.en;x.T.forEach(function(t){if(!t[2])t[2]=t[1]});
